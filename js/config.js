@@ -238,7 +238,7 @@ export const CONFIG = {
     { id: "qua-mung", label: "Quà mừng" },
   ],
 
-  music: { src: "assets/audio/Beautiful-In-White.mp3" }, // ví dụ "assets/audio/music.mp3"; để trống thì ẩn nút nhạc
+  music: { src: "assets/audio/mot_doi.mp3" }, // ví dụ "assets/audio/music.mp3"; để trống thì ẩn nút nhạc
   autoScroll: { pxPerSecond: 60 }, // đã cố định 60px/giây trong js/autoscroll.js (khoá này không còn tác dụng)
 
   // Dán cấu hình web app từ Firebase Console. Để apiKey trống thì dùng lời chúc mẫu.
