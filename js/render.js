@@ -2,6 +2,7 @@ import { sanitizeGuestName, stripHonorific, formatClock } from "./lib/text.js";
 import { runSafely } from "./lib/safe.js";
 import { resolveMap } from "./lib/maps.js";
 import { thumbSrc, photoThumb } from "./lib/thumb.js";
+import { orderedCouple } from "./lib/side.js";
 
 export function setText(el, text) { if (el) el.textContent = text ?? ""; }
 
@@ -56,8 +57,9 @@ renderers.push((C) => {
   // Hoa hai góc thẻ bìa: ảnh config.hero.flower (để trống thì không có hoa)
   const flowerEl = (cls) => h("img", { class: `hero__flower ${cls}`, src: C.hero.flower, alt: "", "aria-hidden": "true", decoding: "async", onerror: (e) => e.target.remove() });
   document.getElementById("heroGlass")?.replaceChildren(...(C.hero.flower ? [flowerEl("hero__flower--tl"), flowerEl("hero__flower--br")] : []));
-  setText(document.getElementById("heroGroom"), C.couple.groom.name);
-  setText(document.getElementById("heroBride"), C.couple.bride.name);
+  const [first, second] = orderedCouple(C); // thiệp nhà gái: cô dâu trước
+  setText(document.getElementById("heroFirst"), first.name);
+  setText(document.getElementById("heroSecond"), second.name);
   const d = C.dateLabel;
   setText(document.getElementById("heroDate"), `${d.weekday}, ${d.day} tháng ${d.month}, ${d.year}`);
   const guest = guestFromUrl(C);
@@ -81,6 +83,7 @@ renderers.push((C) => {
   const cp = (p, cls) => h("div", { class: `cp ${cls}` },
     h("div", { class: "cp__photo" }, h("div", { class: "cp__frame" }, h("img", { src: thumbSrc(p.photo), alt: p.fullName, decoding: "async", onerror: withFallback(p.photo) }))),
     h("div", { class: "cp__text" }, h("div", { class: "cp__role" }, p.role), h("div", { class: "cp__name script" }, p.name), p.bio ? h("p", { class: "cp__bio" }, p.bio) : null));
+  const cpl = orderedCouple(C);
   const D = C.decor ?? {};
   const deco = (cls, src) => src ? h("img", { class: `cpl__deco ${cls}`, src, alt: "", "aria-hidden": "true", decoding: "async", onerror: (e) => e.target.remove() }) : null;
   document.getElementById("thiep-cuoi").replaceChildren(
@@ -88,12 +91,12 @@ renderers.push((C) => {
       deco("cpl__leaf cpl__leaf--a", D.leaf), deco("cpl__leaf cpl__leaf--b", D.leaf),
       // lấp hai góc trống (trên phải, dưới trái) bằng cành lá, cân với hoa lá đã có ở trên trái và dưới phải
       deco("cpl__fill cpl__fill--tr", D.flower ?? D.leaf), deco("cpl__fill cpl__fill--bl", D.flower ?? D.leaf),
-      cp(C.couple.groom, "cp--groom"), cp(C.couple.bride, "cp--bride"),
+      cp(cpl[0], "cp--a"), cp(cpl[1], "cp--b"), // a: trên trái, b: dưới phải (thiệp nhà gái: cô dâu ở a)
       deco("cpl__corner cpl__corner--tl", D.corner), deco("cpl__corner cpl__corner--br", D.corner)),
   );
 
   // ---- Thông tin lễ cưới (theo mẫu): bố mẹ hai bên, lời báo tin, tên cô dâu chú rể, giờ và ngày; sau đó đếm ngược + lịch ----
-  const cer = C.ceremony, g = C.couple.groom, br = C.couple.bride, dl = C.dateLabel ?? {};
+  const cer = C.ceremony, [g, br] = cpl, dl = C.dateLabel ?? {}; // g: bên trái, br: bên phải (thiệp nhà gái: g là cô dâu)
   const parentsCol = (p, label) => h("div", { class: "par" },
     h("span", { class: "par__label" }, label ?? cer.parentsLabel ?? "Ông Bà"),
     ...(p.parents ?? []).map((x) => h("span", { class: "par__name" }, stripHonorific(x))),
@@ -198,7 +201,8 @@ renderers.push((C) => {
     C.decor?.bottom ? h("img", { class: "thanks__bottom", src: C.decor.bottom, alt: "", "aria-hidden": "true", loading: "lazy", decoding: "async", onerror: (e) => e.target.remove() }) : null,
     h("p", { class: "orn reveal" }, "❦"),
     h("p", { class: "quote reveal", style: "--d:.2s" }, C.thanks.text),
-    h("p", { class: "script thanks__sign reveal", style: "--d:.4s" }, C.thanks.sign),
+    // "Tên A & Tên B": tách thành từng phần để điện thoại xuống dòng theo tên (không bẻ giữa một tên), xem .thanks__sign
+    h("p", { class: "script thanks__sign reveal", style: "--d:.4s" }, String(C.thanks.sign ?? "").split(/\s*&\s*/).flatMap((t, i) => [i ? h("span", { class: "thanks__amp" }, "&") : null, h("span", { class: "thanks__name" }, t)])),
   );
 });
 

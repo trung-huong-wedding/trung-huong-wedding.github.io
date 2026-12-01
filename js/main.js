@@ -1,4 +1,5 @@
-import { CONFIG } from "./config.js";
+import { CONFIG as BASE_CONFIG } from "./config.js";
+import { applySide } from "./lib/side.js";
 import { applyTheme } from "./theme.js";
 import { renderAll } from "./render.js";
 import { initHero } from "./hero.js";
@@ -25,7 +26,8 @@ const guard = (name, fn, fallback) => { try { return fn(); } catch (e) { console
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 scrollTo(0, 0);
 
-// 1. Màu + nội dung từ config
+// 1. Màu + nội dung từ config (URL ?side=gai → bản thiệp nhà gái: đổi thứ tự cô dâu/chú rể, giờ và địa điểm lễ)
+const CONFIG = applySide(BASE_CONFIG, location.search);
 guard("theme", () => applyTheme(CONFIG.theme));
 document.title = CONFIG.title ?? document.title;
 renderAll(CONFIG);

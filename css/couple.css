@@ -14,29 +14,29 @@
 .cpl__corner--br { right: -16%; bottom: -9%; rotate: 85deg; scale: -1 1; }
 
 .cp { position: absolute; display: flex; align-items: center; gap: .75rem; }
-.cp--groom { left: 10px; top: 0; z-index: 20; }
-.cp--bride { right: 10px; top: 218px; z-index: 30; flex-direction: row-reverse; }
-@media (min-width: 768px) { .cp { gap: 1rem; } .cp--groom { left: 25px; } .cp--bride { right: 25px; top: 340px; } }
+.cp--a { left: 10px; top: 0; z-index: 20; }
+.cp--b { right: 10px; top: 218px; z-index: 30; flex-direction: row-reverse; }
+@media (min-width: 768px) { .cp { gap: 1rem; } .cp--a { left: 25px; } .cp--b { right: 25px; top: 340px; } }
 .cp__photo { flex: none; width: 176px; }
-.cp--groom .cp__photo { rotate: -17deg; } .cp--bride .cp__photo { rotate: 13deg; }
+.cp--a .cp__photo { rotate: -17deg; } .cp--b .cp__photo { rotate: 13deg; }
 @media (min-width: 768px) { .cp__photo { width: 275px; } }
 .cp__frame { position: relative; overflow: hidden; aspect-ratio: 2 / 3; border: 5px solid var(--gold); background: var(--pink-soft); box-shadow: 0 14px 32px -12px color-mix(in srgb, var(--wine) 55%, transparent); }
 .cp__frame img { width: 100%; height: 100%; object-fit: cover; }
 .cp__text { display: flex; flex-direction: column; align-items: flex-start; }
-.cp--bride .cp__text { align-items: flex-end; }
+.cp--b .cp__text { align-items: flex-end; }
 .cp__role { font-family: var(--font-serif); font-size: 20px; letter-spacing: .1em; color: var(--ink-soft); }
 .cp__name { font-size: 40px; line-height: 1.1; white-space: nowrap; color: var(--wine); }
 /* điện thoại: bên cạnh ảnh chỉ còn một khoảng hẹp nên tên xuống dòng trong khoảng đó (cỡ chữ co theo bề rộng màn hình) thay vì tràn ra ngoài */
-@media (max-width: 767px) { .cp__text { max-width: max(96px, calc(50vw - 44px)); } .cp__name { white-space: normal; overflow-wrap: anywhere; font-size: clamp(26px, 8vw, 40px); } .cp--bride .cp__name { text-align: right; } .cp__role { font-size: clamp(13px, 3.8vw, 20px); } }
+@media (max-width: 767px) { .cp__text { max-width: max(96px, calc(50vw - 44px)); } .cp__name { white-space: normal; overflow-wrap: anywhere; font-size: clamp(26px, 8vw, 40px); } .cp--b .cp__name { text-align: right; } .cp__role { font-size: clamp(13px, 3.8vw, 20px); } }
 @media (min-width: 768px) { .cp__role { font-size: 20px; } .cp__name { font-size: 40px; } }
 /* màn rất hẹp: thu nhỏ cả cụm ảnh + tên để ảnh nghiêng không tràn ra ngoài mép */
 @media (max-width: 379px) { .cpl__stage { zoom: .92; } }
 @media (max-width: 339px) { .cpl__stage { zoom: .8; } }
 
-/* bio ngay dưới tên (config: couple.groom.bio / couple.bride.bio), cùng font với lời cảm ơn cuối trang (.quote: --font-serif, nghiêng) */
+/* bio ngay dưới tên (config: couple.groom.bio / couple.bride.bio); cp--a = người đứng trên trái (chú rể, thiệp nhà gái thì cô dâu), cp--b = người đứng dưới phải, cùng font với lời cảm ơn cuối trang (.quote: --font-serif, nghiêng) */
 .cp__text { position: relative; z-index: 2; }
 .cp__bio { margin-top: 6px; max-width: 150px; font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: 15px; line-height: 1.45; color: var(--bio, var(--ink-soft)); overflow-wrap: anywhere; }
-.cp--bride .cp__bio { text-align: right; }
+.cp--b .cp__bio { text-align: right; }
 @media (max-width: 767px) { .cp { gap: 1.75rem; } .cp__text { max-width: max(96px, calc(50vw - 56px)); } }
 @media (min-width: 768px) { .cp__bio { max-width: 230px; font-size: 18px; } }
 
@@ -47,8 +47,8 @@
 @media (min-width: 768px) { .cpl__fill { width: 48%; } .cpl__fill--tr { right: -20%; top: -10%; } .cpl__fill--bl { left: -22%; bottom: -8%; } }
 
 /* tinh chỉnh: ảnh không chạm mép màn hình; chữ luôn nằm trên hoa lá; lá lấp góc nhạt hơn và lùi ra xa chữ */
-.cp--groom { left: 18px; } .cp--bride { right: 18px; }
-@media (min-width: 768px) { .cp--groom { left: 25px; } .cp--bride { right: 25px; } }
+.cp--a { left: 18px; } .cp--b { right: 18px; }
+@media (min-width: 768px) { .cp--a { left: 25px; } .cp--b { right: 25px; } }
 .cpl__stage .cp__text { z-index: 5; }
 .cp__name, .cp__role, .cp__bio { text-shadow: 0 0 8px rgba(255, 255, 255, .95), 0 0 3px rgba(255, 255, 255, .9); }
 .cpl__fill { opacity: .7; }
@@ -59,7 +59,7 @@
 @media (max-width: 767px) {
   .cpl { min-height: 0; padding: 64px 16px 12px; }
   .cpl__stage { height: 452px; }
-  .cp--bride { top: 204px; }
+  .cp--b { top: 204px; }
   /* chữ cô dâu hạ xuống đáy ảnh (thay vì canh giữa) để không đè lên ảnh chú rể phía trên */
-  .cp--bride { align-items: flex-end; } .cp--bride .cp__text { margin-bottom: 8px; }
+  .cp--b { align-items: flex-end; } .cp--b .cp__text { margin-bottom: 8px; }
 }
