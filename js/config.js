@@ -182,7 +182,7 @@ export const CONFIG = {
     heading: "Thông Tin Tiệc Cưới",
     time: "11:00, Chủ nhật 20/12/2026",
     venueName: "Nhà hàng Hoa Hồng",
-    note: "Sự hiện diện của bạn là niềm vui lớn của gia đình chúng mình.",
+    note: "Sự hiện diện của bạn là niềm vui lớn của gia đình chúng tôi.",
     dressCode: "Gam màu hồng, đỏ, kem",
     rsvp: { heading: "Xác Nhận Tham Dự", thanks: "Cảm ơn bạn! Chúng mình rất mong được gặp bạn." },
   },
