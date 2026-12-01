@@ -173,9 +173,9 @@ renderers.push((C) => {
     const m = resolveMap(v); // bản đồ nhúng + nút "Chỉ đường" (tự dựng từ địa chỉ nếu config thiếu hoặc dán nhầm link)
     return h("article", { class: "venue reveal", style: `--d:${i * .2}s` },
       v.side ? h("p", { class: "eyebrow" }, v.side) : null,
+      v.time ? h("p", { class: "venue__time" }, v.time) : null, // giờ tiệc thân mật đứng trên cùng, rồi mới đến tên địa điểm và địa chỉ
       h("h3", { class: "script venue__name" }, v.name),
       h("p", { class: "venue__addr" }, v.address),
-      v.time ? h("p", { class: "venue__time" }, v.time) : null,
       m.embed ? h("div", { class: "venue__map" }, h("iframe", { src: m.embed, loading: "lazy", referrerpolicy: "no-referrer-when-downgrade", title: `Bản đồ ${v.side || v.name}`, allowfullscreen: true })) : null,
       m.link ? h("a", { class: "btn-soft", href: m.link, target: "_blank", rel: "noopener" }, "Chỉ đường") : null);
   };
