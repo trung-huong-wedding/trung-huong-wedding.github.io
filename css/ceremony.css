@@ -47,7 +47,8 @@
 /* điện thoại: bớt cỡ chữ lớn (tên cô dâu chú rể, giờ ngày) để không chiếm hết màn hình */
 @media (max-width: 639px) {
   .duo__name { font-size: clamp(30px, 9.5vw, 42px); width: 100%; }
-  .par__name { font-size: 16px; }
+  /* tên bố mẹ luôn nằm trên một dòng: không bẻ chữ, cỡ chữ co theo bề rộng màn hình (mỗi cột chỉ rộng khoảng nửa màn hình) */
+  .par { max-width: none; } .par__name { font-size: clamp(11px, 3.9vw, 16px); white-space: nowrap; overflow-wrap: normal; }
   .evt__time { font-size: 24px; } .evt__day { font-size: 28px; } .evt__year { font-size: 19px; }
   .le__title { font-size: 18px; }
 }

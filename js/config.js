@@ -50,7 +50,7 @@ export const CONFIG = {
   // ---- Cô dâu & chú rể ----
   couple: {
     groom: { name: "Thành Trung", fullName: "Nguyễn Thành Trung", role: "Chú rể", parents: ["Bà Nguyễn Thị Tuyên"], address: "Hà Nội", photo: "assets/images/DSC09348.jpg", bio: "Chàng trai yêu công nghệ, thích thể thao và những điều giản dị." },
-    bride: { name: "Thu Hương", fullName: "Nguyễn Thu Hương", role: "Cô dâu", parents: ["Bà Nguyễn Thanh Mai"], address: "Hà Nội", photo: "assets/images/DSC09301.jpg", bio: "Cô gái vui vẻ, yêu hoa, thích chăm chút cho những điều nhỏ bé" },
+    bride: { name: "Thu Hương", fullName: "Nguyễn Thu Hương", role: "Cô dâu", parents: ["Bà Nguyễn Thị Thanh Mai"], address: "Hà Nội", photo: "assets/images/DSC09301.jpg", bio: "Cô gái vui vẻ, yêu hoa, thích chăm chút cho những điều nhỏ bé" },
   },
 
   // ---- Màn bìa ----
