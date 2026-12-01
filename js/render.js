@@ -110,7 +110,7 @@ renderers.push((C) => {
     h("div", { class: "announce reveal", style: "--d:.15s" }, cer.announce ?? "TRÂN TRỌNG BÁO TIN\nLỄ THÀNH HÔN CỦA CON CHÚNG TÔI"),
     h("div", { class: "duo reveal", style: "--d:.2s" }, ...duo(g), h("div", { class: "duo__amp script", "aria-hidden": "true" }, "&"), ...duo(br)),
     h("div", { class: "evt reveal", style: "--d:.25s" },
-      h("div", { class: "evt__where" }, h("span", { class: "evt__lbl" }, "LỄ THÀNH HÔN TẠI"), venueText ? h("span", { class: "evt__venue" }, venueText) : null),
+      h("div", { class: "evt__where" }, h("span", { class: "evt__lbl" }, cer.venueLabel ?? "LỄ THÀNH HÔN TẠI"), venueText ? h("span", { class: "evt__venue" }, venueText) : null),
       // dòng 1: giờ + thứ; dòng 2: ngày tháng năm
       h("div", { class: "evt__line1" }, h("span", { class: "evt__lbl" }, "VÀO LÚC"), h("span", { class: "evt__time" }, formatClock(cer.startIso)), h("span", { class: "evt__bar", "aria-hidden": "true" }, "|"), h("span", { class: "evt__wd" }, String(dl.weekday ?? "").toUpperCase())),
       h("div", { class: "evt__line2" }, h("span", { class: "evt__day" }, pad2(dl.day)), h("span", { class: "evt__bar", "aria-hidden": "true" }, "|"), h("span", { class: "evt__mo" }, `THÁNG ${Number(dl.month) || dl.month}`), h("span", { class: "evt__bar", "aria-hidden": "true" }, "|"), h("span", { class: "evt__year" }, dl.year)),

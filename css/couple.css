@@ -59,7 +59,7 @@
 @media (max-width: 767px) {
   .cpl { min-height: 0; padding: 64px 16px 12px; }
   .cpl__stage { height: 452px; }
-  .cp--b { top: 204px; }
+  .cp--b { top: 210px; }
   /* chữ cô dâu hạ xuống đáy ảnh (thay vì canh giữa) để không đè lên ảnh chú rể phía trên */
   .cp--b { align-items: flex-end; } .cp--b .cp__text { margin-bottom: 8px; }
 }

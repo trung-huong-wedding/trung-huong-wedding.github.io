@@ -35,13 +35,15 @@ export const CONFIG = {
     values: ["gai", "bride"],                        // các giá trị của ?side= được coi là thiệp nhà gái
     weddingDate: "2026-12-20T08:30:00+07:00",        // đếm ngược tới giờ làm lễ nhà gái
     ceremony: {
-      venue: "Đường số 4, ngõ 278, nhà số 2 thôn Sáp Mai, Thiên Lộc, Hà Nội", // TODO: thay bằng địa chỉ nhà gái chính xác nếu khác
+      announce: "TRÂN TRỌNG BÁO TIN\nLỄ VU QUY CỦA HAI CON CHÚNG TÔI",
+      venueLabel: "LỄ VU QUY TẠI",
+      venue: "Đường số 4, ngõ 278, nhà số 2\nthôn Sáp Mai, Thiên Lộc, Hà Nội", // TODO: thay bằng địa chỉ nhà gái chính xác nếu khác
       startIso: "2026-12-20T08:30:00+07:00",
       locationForCalendar: "4QC8+6XH, Thiên Lộc, Hà Nội",
       timeline: [
         { time: "07:30", title: "Đón khách" },
         { time: "08:00", title: "Chụp ảnh lưu niệm" },
-        { time: "08:30", title: "Lễ thành hôn" },
+        { time: "08:30", title: "Lễ vu quy" },
       ],
     },
     thanks: { sign: "Thu Hương & Thành Trung" },    // thứ tự cô dâu trước
@@ -84,8 +86,9 @@ export const CONFIG = {
     inviteLabel: "Trân trọng kính mời",                       // nhãn dòng mời ở mục lời mời khi URL có ?to=...; không có thì hiện invitation.body
     parentsLabels: ["Nhà trai", "Nhà gái"],                    // nhãn trên tên bố mẹ: [cột trái, cột phải] (tên lấy từ couple.*.parents, tự bỏ "Ông"/"Bà" ở đầu)
     inviteLine2: "Tới tham dự lễ thành hôn của hai chúng tôi", // dòng thứ hai dưới "Trân trọng kính mời: <tên>" (chỉ hiện khi URL có ?to=...)
-    announce: "TRÂN TRỌNG BÁO TIN\nLỄ THÀNH HÔN CỦA HAI CHÚNG TÔI", // lời báo tin (xuống dòng bằng \n)
-    venue: "Nhà văn hóa thôn Quảng Tái\ncụm Quảng Tái, thôn Đạo Tú, xã Ứng Hòa, Hà Nội",                       // địa điểm làm lễ, hiện dưới "LỄ THÀNH HÔN TẠI" (xuống dòng bằng \n)
+    announce: "TRÂN TRỌNG BÁO TIN\nLỄ THÀNH HÔN CỦA HAI CON CHÚNG TÔI", // lời báo tin (xuống dòng bằng \n)
+    venueLabel: "LỄ THÀNH HÔN TẠI", // nhãn trên địa điểm làm lễ
+    venue: "Nhà văn hóa thôn Quảng Tái\ncụm Quảng Tái, thôn Đạo Tú, xã Ứng Hòa, Hà Nội",                       // địa điểm làm lễ, hiện dưới venueLabel (xuống dòng bằng \n)
     startIso: "2026-12-20T11:00:00+07:00",
     durationMin: 120,
     timeline: [
@@ -145,11 +148,6 @@ export const CONFIG = {
     intervalMs: 4500,           // thời gian giữa hai lần tự trượt
     viewAllLabel: "Xem tất cả", // nút mở toàn bộ ảnh
     photos: [
-      { src: "assets/images/DSC09280.jpg", alt: "wedding" },
-      { src: "assets/images/DSC09646.jpg", alt: "wedding" },
-      { src: "assets/images/DSC08988.jpg", alt: "wedding" },
-      { src: "assets/images/DSC09377.jpg", alt: "wedding" },
-      { src: "assets/images/DSC00271.jpg", alt: "wedding" },
       { src: "assets/images/DSC08807.jpg", alt: "wedding" },
       { src: "assets/images/DSC08844.jpg", alt: "wedding" },
       { src: "assets/images/DSC08890.jpg", alt: "wedding" },
@@ -157,23 +155,27 @@ export const CONFIG = {
       { src: "assets/images/DSC08942.jpg", alt: "wedding" },
       { src: "assets/images/DSC08971.jpg", alt: "wedding" },
       { src: "assets/images/DSC08978.jpg", alt: "wedding" },
-      { src: "assets/images/DSC09607.jpg", alt: "wedding" },
+      { src: "assets/images/DSC08988.jpg", alt: "wedding" },
       { src: "assets/images/DSC08991.jpg", alt: "wedding" },
       { src: "assets/images/DSC09011.jpg", alt: "wedding" },
-      { src: "assets/images/DSC09485.jpg", alt: "wedding" },
+      { src: "assets/images/DSC09019.jpg", alt: "wedding" },
       { src: "assets/images/DSC09028.jpg", alt: "wedding" },
       { src: "assets/images/DSC09086.jpg", alt: "wedding" },
-      { src: "assets/images/DSC00044.jpg", alt: "wedding" },
       { src: "assets/images/DSC09262.jpg", alt: "wedding" },
-      { src: "assets/images/DSC09019.jpg", alt: "wedding" },
-      { src: "assets/images/DSC00245.jpg", alt: "wedding" },
-      // { src: "assets/images/DSC09301.jpg", alt: "wedding" },
+      { src: "assets/images/DSC09280.jpg", alt: "wedding" },
+      { src: "assets/images/DSC09377.jpg", alt: "wedding" },
       { src: "assets/images/DSC09387.jpg", alt: "wedding" },
       { src: "assets/images/DSC09494.jpg", alt: "wedding" },
-      { src: "assets/images/DSC00256.jpg", alt: "wedding" },
+      { src: "assets/images/DSC09607.jpg", alt: "wedding" },
+      { src: "assets/images/DSC09485.jpg", alt: "wedding" },
       { src: "assets/images/DSC09586.jpg", alt: "wedding" },
       { src: "assets/images/DSC09621.jpg", alt: "wedding" },
+      { src: "assets/images/DSC09646.jpg", alt: "wedding" },
       { src: "assets/images/DSC09675.jpg", alt: "wedding" },
+      { src: "assets/images/DSC00271.jpg", alt: "wedding" },
+      { src: "assets/images/DSC00044.jpg", alt: "wedding" },
+      { src: "assets/images/DSC00245.jpg", alt: "wedding" },
+      { src: "assets/images/DSC00256.jpg", alt: "wedding" },
     ],
   },
 
