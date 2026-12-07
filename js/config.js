@@ -198,7 +198,7 @@ export const CONFIG = {
   venues: {
     heading: "Địa Chỉ",
     items: [
-      { side: "Nhà Trai", name: "Nhà văn hóa thôn Quảng Tái", address: "thôn Đạo Tú, xã Ứng Hòa, Hà Nội", time: "Tiệc thân mật: 17:30, 19/12/2026", mapQuery: "20.723599, 105.834350", mapLink: "https://maps.app.goo.gl/cnyWBQ23dKhC2Jpb6" },
+      { side: "Nhà Trai", name: "Nhà văn hóa thôn Quảng Tái", address: "thôn Đạo Tú, xã Ứng Hòa, Hà Nội", time: "Tiệc thân mật:17:00, 19/12/2026", mapQuery: "20.723599, 105.834350", mapLink: "https://maps.app.goo.gl/cnyWBQ23dKhC2Jpb6" },
       { side: "Nhà Gái", name: "Nhà hàng H2T", address: "4QC8+6XH, Thiên Lộc, Hà Nội, Việt Nam", time: "Tiệc thân mật: 16:00, 19/12/2026", mapQuery: "21.120829, 105.768357", mapLink: "https://maps.app.goo.gl/hN8KrHfoXUNX9oj99" },
     ],
   },
