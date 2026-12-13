@@ -75,7 +75,7 @@ renderers.push((C) => {
     h("p", { class: "quote reveal", style: "--d:.3s" }, (C.invitation.lines ?? []).map((l, i) => [i ? h("br") : null, l])),
     // Có ?to=... thì "Trân trọng kính mời: <tên>" (tên Great Vibes, đậm), không có thì câu mời chung (invitation.body)
     h("p", { class: "lead reveal", style: "--d:.45s" }, ...(guestFromUrl(C)
-      ? [`${C.ceremony?.inviteLabel ?? "Trân trọng kính mời"}: `, h("br", { class: "le__br-m" }), h("span", { class: "le__guest-name script" }, guestFromUrl(C)), h("br"), C.ceremony?.inviteLine2 ?? "Tới tham dự lễ thành hôn của hai chúng tôi"]
+      ? [`${C.ceremony?.inviteLabel ?? "Trân trọng kính mời"}: `, h("br", { class: "le__br-m" }), h("span", { class: "le__guest-name script" }, guestFromUrl(C)), h("br"), C.ceremony?.inviteLine2 ?? "Tới tham dự bữa cơm thân mật chung vui cùng gia đình chúng tôi"]
       : [C.invitation.body])),
   );
 
@@ -159,9 +159,9 @@ renderers.push((C) => {
       h("button", { class: "btn-soft reveal", id: "viewAll", type: "button", style: "--d:.2s" }, A.viewAllLabel ?? "Xem tất cả"),
     );
     mountOverlay(h("div", { class: "gallery", id: "gallery", role: "dialog", "aria-modal": "true", "aria-label": A.heading },
-        h("button", { class: "gallery__x", type: "button", "aria-label": "Đóng" }, "✕"),
-        h("div", { class: "gallery__grid" }, photos.map((p, i) =>
-          h("button", { class: "gallery__item", type: "button", dataset: { index: i }, "aria-label": `Xem ảnh ${i + 1}` }, h("img", { dataset: { src: photoThumb(p), full: p.src }, alt: p.alt || "", decoding: "async" }))))));
+      h("button", { class: "gallery__x", type: "button", "aria-label": "Đóng" }, "✕"),
+      h("div", { class: "gallery__grid" }, photos.map((p, i) =>
+        h("button", { class: "gallery__item", type: "button", dataset: { index: i }, "aria-label": `Xem ảnh ${i + 1}` }, h("img", { dataset: { src: photoThumb(p), full: p.src }, alt: p.alt || "", decoding: "async" }))))));
   }
 });
 
@@ -243,10 +243,10 @@ renderers.push((C) => {
     h("div", { class: "reveal", style: "--d:.2s" }, box),
   );
   mountOverlay(h("div", { class: "gift-modal", id: "giftModal", role: "dialog", "aria-modal": "true", "aria-label": g.heading },
-      h("div", { class: "gift-modal__card" },
-        h("button", { class: "gift-modal__x", type: "button", "aria-label": "Đóng" }, "✕"),
-        h("p", { class: "script gift-modal__title" }, "Hộp quà yêu thương"),
-        h("div", { class: "gift-modal__grid" }, people.map(card)))));
+    h("div", { class: "gift-modal__card" },
+      h("button", { class: "gift-modal__x", type: "button", "aria-label": "Đóng" }, "✕"),
+      h("p", { class: "script gift-modal__title" }, "Hộp quà yêu thương"),
+      h("div", { class: "gift-modal__grid" }, people.map(card)))));
 });
 
 // ---- Sổ lưu bút ----

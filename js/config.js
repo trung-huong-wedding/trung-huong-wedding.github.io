@@ -85,7 +85,7 @@ export const CONFIG = {
     title: "Lễ Thành Hôn",
     inviteLabel: "Trân trọng kính mời",                       // nhãn dòng mời ở mục lời mời khi URL có ?to=...; không có thì hiện invitation.body
     parentsLabels: ["Nhà trai", "Nhà gái"],                    // nhãn trên tên bố mẹ: [cột trái, cột phải] (tên lấy từ couple.*.parents, tự bỏ "Ông"/"Bà" ở đầu)
-    inviteLine2: "Tới tham dự lễ thành hôn của hai chúng tôi", // dòng thứ hai dưới "Trân trọng kính mời: <tên>" (chỉ hiện khi URL có ?to=...)
+    inviteLine2: "Tới tham dự bữa cơm thân mật chung vui cùng gia đình chúng tôi", // dòng thứ hai dưới "Trân trọng kính mời: <tên>" (chỉ hiện khi URL có ?to=...)
     announce: "TRÂN TRỌNG BÁO TIN\nLỄ THÀNH HÔN CỦA HAI CON CHÚNG TÔI", // lời báo tin (xuống dòng bằng \n)
     venueLabel: "LỄ THÀNH HÔN TẠI", // nhãn trên địa điểm làm lễ
     venue: "Nhà văn hóa thôn Quảng Tái\ncụm Quảng Tái, thôn Đạo Tú, xã Ứng Hòa, Hà Nội",                       // địa điểm làm lễ, hiện dưới venueLabel (xuống dòng bằng \n)
@@ -104,40 +104,40 @@ export const CONFIG = {
     heading: "Từ một tin nhắn, đến một đời thương.",
     chapters: [
       {
-      date: "22 Tháng 8, 2023",
-      title: "Tin nhắn đầu tiên",
-      photo: "assets/images/first-inbox.jpg",
-      photoAlt: "Tin nhắn đầu tiên",
-      text: "Chúng mình bắt đầu từ một tin nhắn, giữa những ngày tháng chẳng có gì đặc biệt. Khi ấy, chẳng ai biết rằng người ở đầu bên kia màn hình sẽ trở thành người cùng mình đi qua những năm tháng sau này. Một lời chào rất khẽ, nhưng lại mở ra cả một hành trình yêu thương."
-    },
-    {
-      date: "9 Tháng 12, 2023",
-      title: "Lần đầu gặp gỡ",
-      photo: "assets/images/first-date.jpg",
-      photoAlt: "Ngày đầu gặp nhau",
-      text: "Sau những ngày chỉ biết nhau qua màn hình, chúng mình cuối cùng cũng gặp nhau. Ánh mắt, nụ cười và những câu chuyện chẳng muốn kết thúc… Từ hôm ấy, người từng chỉ xuất hiện trong những dòng tin nhắn đã trở thành một điều thật gần gũi, thật đặc biệt trong tim."
-    },
-    {
-      date: "1 Tháng 5, 2024",
-      title: "Ngày chúng mình thuộc về nhau",
-      photo: "assets/images/couple-date.jpg",
-      photoAlt: "Chính thức thành đôi",
-      text: "Có những tình cảm chẳng cần quá nhiều lời để diễn tả, chỉ cần một bó hoa, một lời tỏ tình chân thành và một cái gật đầu hạnh phúc. Ngày 1 tháng 5, chúng mình chính thức bước vào cuộc đời nhau, cùng viết nên những trang đầu tiên của một chuyện tình mang tên chúng mình."
-    },
-    {
-      date: "Năm 2025",
-      title: "Tình yêu qua những thử thách",
-      photo: "assets/images/love-date.jpg",
-      photoAlt: "Mãi mãi bên nhau",
-      text: "Tình yêu không phải lúc nào cũng là những ngày bình yên và ngọt ngào. Đã có những lúc khó khăn, những điều chưa thể nói thành lời. Nhưng sau tất cả, chúng mình vẫn chọn ở lại, chọn lắng nghe, thấu hiểu và nắm tay nhau bước tiếp. Bởi càng đi qua thử thách, chúng mình càng hiểu rằng: người mình muốn cùng đi đến cuối hành trình chính là người đang ở bên cạnh."
-    },
-    {
-      date: "17 Tháng 10, 2026",
-      title: "Lời cầu hôn – Hẹn ước trọn đời",
-      photo: "assets/images/17-10-date.jpg",
-      photoAlt: "Cầu hôn",
-      text: "Từ một tin nhắn đầu tiên đến lời hẹn ước trăm năm, hành trình của chúng mình đã đi qua biết bao yêu thương và trưởng thành. Ngày anh ngỏ lời cầu hôn, em không chỉ nhận được một chiếc nhẫn, mà còn nhận được lời hứa về một mái nhà, một người đồng hành và một tình yêu sẽ luôn được gìn giữ. Từ hôm nay, chúng mình không chỉ yêu nhau, mà còn cùng nhau xây dựng một gia đình."
-    },
+        date: "22 Tháng 8, 2023",
+        title: "Tin nhắn đầu tiên",
+        photo: "assets/images/first-inbox.jpg",
+        photoAlt: "Tin nhắn đầu tiên",
+        text: "Chúng mình bắt đầu từ một tin nhắn, giữa những ngày tháng chẳng có gì đặc biệt. Khi ấy, chẳng ai biết rằng người ở đầu bên kia màn hình sẽ trở thành người cùng mình đi qua những năm tháng sau này. Một lời chào rất khẽ, nhưng lại mở ra cả một hành trình yêu thương."
+      },
+      {
+        date: "9 Tháng 12, 2023",
+        title: "Lần đầu gặp gỡ",
+        photo: "assets/images/first-date.jpg",
+        photoAlt: "Ngày đầu gặp nhau",
+        text: "Sau những ngày chỉ biết nhau qua màn hình, chúng mình cuối cùng cũng gặp nhau. Ánh mắt, nụ cười và những câu chuyện chẳng muốn kết thúc… Từ hôm ấy, người từng chỉ xuất hiện trong những dòng tin nhắn đã trở thành một điều thật gần gũi, thật đặc biệt trong tim."
+      },
+      {
+        date: "1 Tháng 5, 2024",
+        title: "Ngày chúng mình thuộc về nhau",
+        photo: "assets/images/couple-date.jpg",
+        photoAlt: "Chính thức thành đôi",
+        text: "Có những tình cảm chẳng cần quá nhiều lời để diễn tả, chỉ cần một bó hoa, một lời tỏ tình chân thành và một cái gật đầu hạnh phúc. Ngày 1 tháng 5, chúng mình chính thức bước vào cuộc đời nhau, cùng viết nên những trang đầu tiên của một chuyện tình mang tên chúng mình."
+      },
+      {
+        date: "Năm 2025",
+        title: "Tình yêu qua những thử thách",
+        photo: "assets/images/love-date.jpg",
+        photoAlt: "Mãi mãi bên nhau",
+        text: "Tình yêu không phải lúc nào cũng là những ngày bình yên và ngọt ngào. Đã có những lúc khó khăn, những điều chưa thể nói thành lời. Nhưng sau tất cả, chúng mình vẫn chọn ở lại, chọn lắng nghe, thấu hiểu và nắm tay nhau bước tiếp. Bởi càng đi qua thử thách, chúng mình càng hiểu rằng: người mình muốn cùng đi đến cuối hành trình chính là người đang ở bên cạnh."
+      },
+      {
+        date: "17 Tháng 10, 2026",
+        title: "Lời cầu hôn – Hẹn ước trọn đời",
+        photo: "assets/images/17-10-date.jpg",
+        photoAlt: "Cầu hôn",
+        text: "Từ một tin nhắn đầu tiên đến lời hẹn ước trăm năm, hành trình của chúng mình đã đi qua biết bao yêu thương và trưởng thành. Ngày anh ngỏ lời cầu hôn, em không chỉ nhận được một chiếc nhẫn, mà còn nhận được lời hứa về một mái nhà, một người đồng hành và một tình yêu sẽ luôn được gìn giữ. Từ hôm nay, chúng mình không chỉ yêu nhau, mà còn cùng nhau xây dựng một gia đình."
+      },
     ],
   },
 
@@ -244,10 +244,10 @@ export const CONFIG = {
   autoScroll: { pxPerSecond: 60 }, // đã cố định 60px/giây trong js/autoscroll.js (khoá này không còn tác dụng)
 
   // Dán cấu hình web app từ Firebase Console. Để apiKey trống thì dùng lời chúc mẫu.
-  firebase: { 
-    apiKey: "AIzaSyDYf3zZ3K368AagLhvVtdK_46l6FJTlM6k", 
-    authDomain: "wedding-201226.firebaseapp.com", 
-    projectId: "wedding-201226", 
-    appId: "1:84058659143:web:cbb1d0297711d934211462" 
+  firebase: {
+    apiKey: "AIzaSyDYf3zZ3K368AagLhvVtdK_46l6FJTlM6k",
+    authDomain: "wedding-201226.firebaseapp.com",
+    projectId: "wedding-201226",
+    appId: "1:84058659143:web:cbb1d0297711d934211462"
   },
 };
